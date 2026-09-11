@@ -1,5 +1,5 @@
 /* QR-atelier service worker: works offline after the first visit. Raise VERSION after each update. */
-const VERSION = 'qra-v1';
+const VERSION = 'qra-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
