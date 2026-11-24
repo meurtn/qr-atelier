@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontwerpstudio</title>
+<meta name="description" content="Kaartjes en labels ontwerpen en kaarsrecht printen, voor- en achterkant precies op elkaar">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="index.html" title="Naar de QR-atelier">&#8592; QR-atelier</a>
+  <div class="brand"><b>Ontwerpstudio</b><small>SaSaa Shapes</small></div>
+  <nav class="tabs" aria-label="Onderdelen">
+    <button type="button" data-tab="ontwerpen">Ontwerpen</button>
+    <button type="button" data-tab="printvel">Printvel</button>
+    <button type="button" data-tab="printer">Printer en uitlijning</button>
+  </nav>
+  <span class="grow"></span>
+  <span id="saveState" class="muted"></span>
+  <button type="button" id="btnFolder" class="btn sm" hidden>Map koppelen</button>
+</header>
+
+<p class="narrow-note">De ontwerpstudio is gemaakt voor een laptop of groter scherm. Draai je scherm of gebruik je laptop.</p>
+
+<main class="three" data-view="ontwerpen">
+  <aside class="left">
+    <section>
+      <h4>Ontwerpen</h4>
+      <div id="designList" class="designs"></div>
+      <select id="newDesign" class="in"></select>
+      <div class="tools">
+        <button type="button" id="btnDupDesign" class="btn sm">Dupliceer</button>
+        <button type="button" id="btnDelDesign" class="btn sm danger">Verwijder</button>
+      </div>
+    </section>
+    <section>
+      <h4>Toevoegen</h4>
+      <div class="addgrid">
+        <button type="button" class="btn" data-add="text">Tekst</button>
+        <button type="button" class="btn" data-add="logo">Logo</button>
+        <button type="button" class="btn" data-add="qr">QR-code</button>
+        <button type="button" class="btn" data-add="image">Afbeelding</button>
+        <button type="button" class="btn" data-add="shape:heart">Hartje</button>
+        <button type="button" class="btn" data-add="shape:ornament">Lijn met stip</button>
+        <button type="button" class="btn" data-add="shape:line">Lijn</button>
+        <button type="button" class="btn" data-add="shape:circle">Rondje</button>
+        <button type="button" class="btn" data-add="shape:rect">Vlak</button>
+      </div>
+      <input type="file" id="addImgFile" accept="image/png,image/jpeg" class="visually-hidden">
+    </section>
+    <section>
+      <h4>Lettertypes</h4>
+      <div id="fontList"></div>
+      <div class="tools">
+        <button type="button" id="btnLocalFonts" class="btn sm">Ophalen van deze pc</button>
+        <label class="btn sm" for="fontFile">Bestand kiezen</label>
+        <input type="file" id="fontFile" accept=".ttf,.otf,.ttc" multiple class="visually-hidden">
+      </div>
+      <p class="hint">Je eigen lettertypes blijven alleen in deze browser; ze komen niet online of in git. Rage Italic en Lucida Handwriting staan in C:\Windows\Fonts. Baguet Script is een Office-lettertype: kies het bestand in %LOCALAPPDATA%\Microsoft\FontCache\4\CloudFonts.</p>
+    </section>
+  </aside>
+
+  <section class="center">
+    <div class="toolbar">
+      <b id="designTitle"></b>
+      <label id="variantWrap" class="inline">Variant <select id="variantSel" class="in"></select></label>
+      <span class="grow"></span>
+      <button type="button" id="btnUndo" class="btn sm" title="Ongedaan maken (Ctrl+Z)">&#8630;</button>
+      <button type="button" id="btnRedo" class="btn sm" title="Opnieuw (Ctrl+Y)">&#8631;</button>
+      <label class="tog"><input type="checkbox" id="tgGuides" checked><span>Marge</span></label>
+      <label class="tog"><input type="checkbox" id="tgGrid"><span>Raster 0,5 mm</span></label>
+      <span class="zoom">
+        <button type="button" id="zoomOut" class="btn sm" title="Uitzoomen">&#8722;</button>
+        <span id="zoomVal">100%</span>
+        <button type="button" id="zoomIn" class="btn sm" title="Inzoomen">+</button>
+        <button type="button" id="zoomFit" class="btn sm">Passend</button>
+        <button type="button" id="zoom100" class="btn sm" title="Ware grootte op een gewoon scherm">1:1</button>
+      </span>
+    </div>
+    <div id="stage" class="stage">
+      <div class="side" id="wrapFront"><div class="lbl" id="lblFront">Voorkant</div><canvas id="cvFront"></canvas></div>
+      <div class="side" id="wrapBack"><div class="lbl">Achterkant</div><canvas id="cvBack"></canvas></div>
+    </div>
+  </section>
+
+  <aside class="right" id="props"></aside>
+</main>
+
+<main class="three" data-view="printvel" hidden>
+  <aside class="left">
+    <section>
+      <h4>Rijen</h4>
+      <div id="sheetRows"></div>
+      <div class="tools"><button type="button" id="btnAddRow" class="btn sm">+ Rij met huidig ontwerp</button></div>
+      <div class="row"><select id="fillDesign" class="in grow"></select><button type="button" id="btnFill" class="btn sm">Vul de rest</button></div>
+      <div class="tools"><button type="button" id="btnClearSheet" class="btn sm ghost">Alles weghalen</button></div>
+    </section>
+    <section>
+      <h4>Vel</h4>
+      <div class="grid2">
+        <label class="fld"><span>Papiermarge (mm)</span><input id="shMargin" class="in" type="number" step="0.5" min="3" max="20"></label>
+        <label class="fld"><span>Afloop (mm)</span><input id="shBleed" class="in" type="number" step="0.5" min="0"></label>
+      </div>
+      <label class="tog"><input type="checkbox" id="shMarks"><span>Snijtekens</span></label>
+      <label class="tog"><input type="checkbox" id="shLines"><span>Dun lijntje tussen kaartjes</span></label>
+      <label class="fld"><span>Printer</span><select id="shPrinter" class="in"></select></label>
+      <p class="hint">Kaartjes liggen rand aan rand: elke snee gaat in één keer door. Afloop laat de achtergrond iets doorlopen buiten de buitenrand, zodat een snee die net mis is geen wit randje geeft.</p>
+    </section>
+  </aside>
+  <section class="center single">
+    <div id="sheetStage" class="stage pages">
+      <div class="side"><div class="lbl">Pagina 1: voorkant</div><canvas id="pgFront"></canvas></div>
+      <div class="side" id="pgBackWrap"><div class="lbl">Pagina 2: achterkant, zoals hij geprint wordt</div><canvas id="pgBack"></canvas></div>
+    </div>
+  </section>
+  <aside class="right">
+    <section><h4>Op dit vel</h4><div id="sheetSummary"></div></section>
+    <button type="button" id="btnSheetPdf" class="btn primary wide">Maak PDF</button>
+    <section><h4>Printen</h4><div id="printSteps"></div></section>
+  </aside>
+</main>
+
+<main data-view="printer" class="printer-wrap" hidden><div id="printerView" class="printer"></div></main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="js/logo.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/render.js"></script>
+<script src="js/studio/store.js"></script>
+<script src="js/studio/fonts.js"></script>
+<script src="js/studio/model.js"></script>
+<script src="js/studio/draw.js"></script>
+<script src="js/studio/sheet.js"></script>
+<script src="js/studio/editor.js"></script>
+<script src="js/studio/sheetui.js"></script>
+<script src="js/studio/main.js"></script>
+</body>
+</html>

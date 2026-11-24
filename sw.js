@@ -1,6 +1,14 @@
 /* QR-atelier service worker: works offline after the first visit. Raise VERSION after each update. */
-const VERSION = 'qra-v3';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const VERSION = 'qra-v4';
+const SHELL = [
+  './', './index.html', './studio.html', './manifest.webmanifest',
+  './css/app.css', './css/fonts.css', './css/studio.css',
+  './js/logo.js', './js/qr.js', './js/pdf.js', './js/render.js', './js/app.js',
+  './js/studio/store.js', './js/studio/fonts.js', './js/studio/model.js', './js/studio/draw.js',
+  './js/studio/sheet.js', './js/studio/editor.js', './js/studio/sheetui.js', './js/studio/main.js',
+  './fonts/Quicksand-VF.ttf', './fonts/Sacramento-Regular.ttf',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -14,21 +22,20 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // pages: network first, so updates arrive; cached copy when offline
+  if (url.origin !== location.origin) return;
+  // pages: network first so updates arrive; the cached copy of that same page when offline
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put('./index.html', copy)); return res; })
-        .catch(() => caches.match('./index.html'))
+      fetch(req).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); return res; })
+        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
     );
     return;
   }
-  // fonts and own files: cache, refresh in the background
-  if (url.origin === location.origin || url.host === 'fonts.googleapis.com' || url.host === 'fonts.gstatic.com') {
-    e.respondWith(
-      caches.open(VERSION).then((c) => c.match(req).then((hit) => {
-        const net = fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => hit);
-        return hit || net;
-      }))
-    );
-  }
+  // own files (scripts, styles, fonts, icons): cache first, refreshed in the background
+  e.respondWith(
+    caches.open(VERSION).then((c) => c.match(req).then((hit) => {
+      const net = fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => hit);
+      return hit || net;
+    }))
+  );
 });

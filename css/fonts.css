@@ -1,0 +1,17 @@
+/* Fonts bundled with the app (SIL Open Font License, see fonts/licenses). Works offline. */
+@font-face { font-family: 'Quicksand'; src: url('../fonts/Quicksand-VF.ttf') format('truetype'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('../fonts/Nunito-VF.ttf') format('truetype'); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: 'Josefin Sans'; src: url('../fonts/JosefinSans-VF.ttf') format('truetype'); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-VF.ttf') format('truetype'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Sacramento'; src: url('../fonts/Sacramento-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Great Vibes'; src: url('../fonts/GreatVibes-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Parisienne'; src: url('../fonts/Parisienne-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Allura'; src: url('../fonts/Allura-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Pinyon Script'; src: url('../fonts/PinyonScript-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Mr Dafoe'; src: url('../fonts/MrDafoe-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Yesteryear'; src: url('../fonts/Yesteryear-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Damion'; src: url('../fonts/Damion-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Kaushan Script'; src: url('../fonts/KaushanScript-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Dancing Script'; src: url('../fonts/DancingScript-VF.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Caveat'; src: url('../fonts/Caveat-VF.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Amatic SC'; src: url('../fonts/AmaticSC-Regular.ttf') format('truetype'); font-display: swap; }
