@@ -1,0 +1,728 @@
+{
+ "version": 1,
+ "designs": [
+  {
+   "id": "dpqpoz7r",
+   "name": "Bedankkaart",
+   "w": 97,
+   "h": 149,
+   "corner": "recht",
+   "radius": 6,
+   "snip": 8.5,
+   "hole": false,
+   "holeD": 5,
+   "holeY": 7,
+   "duplex": true,
+   "bg": "#f8efe8",
+   "bgBack": "#f8efe8",
+   "safe": 3,
+   "variants": [
+    {
+     "id": "v59nmjnl",
+     "name": "Kraamcadeau"
+    },
+    {
+     "id": "vprbo9ca",
+     "name": "Dommetje"
+    },
+    {
+     "id": "vys2xcg9",
+     "name": "Babykamer item"
+    },
+    {
+     "id": "vd3ru5v7",
+     "name": "Decoratie item"
+    }
+   ],
+   "front": [
+    {
+     "id": "em0kmar4",
+     "type": "text",
+     "x": 6,
+     "y": 8,
+     "w": 85,
+     "h": 24,
+     "rot": 0,
+     "content": "Een klein cadeautje voor een klein wondertje",
+     "font": "Rage Italic",
+     "size": 24,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0,
+     "bold": false,
+     "italic": false,
+     "para": 3,
+     "vary": true,
+     "values": {
+      "v59nmjnl": {
+       "content": "Een klein cadeautje voor een klein wondertje"
+      },
+      "vprbo9ca": {
+       "content": "Van draad,\nnaar Dom"
+      },
+      "vys2xcg9": {
+       "content": ""
+      },
+      "vd3ru5v7": {
+       "content": ""
+      }
+     }
+    },
+    {
+     "id": "ewza1r4r",
+     "type": "image",
+     "x": 13.5,
+     "y": 31,
+     "w": 70,
+     "h": 70,
+     "rot": 0,
+     "asset": "logo",
+     "crop": "geheel",
+     "mask": "none",
+     "fit": "contain",
+     "opacity": 1
+    },
+    {
+     "id": "efmhk1uj",
+     "type": "text",
+     "x": 2,
+     "y": 101,
+     "w": 93,
+     "h": 32,
+     "rot": -10,
+     "content": "Welcome cutie!",
+     "font": "Rage Italic",
+     "size": 48,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0,
+     "bold": false,
+     "italic": false,
+     "para": 3,
+     "vary": true,
+     "values": {
+      "v59nmjnl": {
+       "content": "Welcome cutie!"
+      },
+      "vprbo9ca": {
+       "content": "Enjoy!"
+      },
+      "vys2xcg9": {
+       "content": "Thank you"
+      },
+      "vd3ru5v7": {
+       "content": "Thank you"
+      }
+     }
+    }
+   ],
+   "back": [
+    {
+     "id": "e5bcvgja",
+     "type": "text",
+     "x": 6,
+     "y": 9,
+     "w": 85,
+     "h": 24,
+     "rot": 0,
+     "content": "Ik ben benieuwd naar het eindresultaat!",
+     "font": "Rage Italic",
+     "size": 24,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0,
+     "bold": false,
+     "italic": false,
+     "para": 3,
+     "vary": true,
+     "values": {
+      "v59nmjnl": {
+       "content": "Ik ben benieuwd naar het eindresultaat!"
+      },
+      "vprbo9ca": {
+       "content": "Heeft ‘ie al een leuk plekje gekregen?"
+      },
+      "vys2xcg9": {
+       "content": "Ik ben benieuwd naar het eindresultaat!"
+      },
+      "vd3ru5v7": {
+       "content": "Ik ben benieuwd naar het eindresultaat!"
+      }
+     }
+    },
+    {
+     "id": "ey63qcxd",
+     "type": "image",
+     "x": 18.5,
+     "y": 36,
+     "w": 60,
+     "h": 60,
+     "rot": 0,
+     "asset": "logo",
+     "crop": "geheel",
+     "mask": "none",
+     "fit": "contain",
+     "opacity": 1
+    },
+    {
+     "id": "e2hgrd5x",
+     "type": "text",
+     "x": 6,
+     "y": 100,
+     "w": 85,
+     "h": 22,
+     "rot": 0,
+     "content": "Tag mij in jullie kamertje!",
+     "font": "Rage Italic",
+     "size": 24,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0,
+     "bold": false,
+     "italic": false,
+     "para": 3,
+     "vary": true,
+     "values": {
+      "v59nmjnl": {
+       "content": "Tag mij in jullie kamertje!"
+      },
+      "vprbo9ca": {
+       "content": "Tag mij, ik ben benieuwd!"
+      },
+      "vys2xcg9": {
+       "content": "Tag mij in jullie kamertje!"
+      },
+      "vd3ru5v7": {
+       "content": "Tag mij, vind ik leuk!"
+      }
+     }
+    },
+    {
+     "id": "eu9b4t39",
+     "type": "text",
+     "x": 6,
+     "y": 123,
+     "w": 85,
+     "h": 9,
+     "rot": 0,
+     "content": "@sasaa.shapes",
+     "font": "Lucida Handwriting",
+     "size": 11,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0,
+     "bold": false,
+     "italic": false,
+     "para": 3
+    },
+    {
+     "id": "erchqgif",
+     "type": "shape",
+     "x": 46.25,
+     "y": 134.5,
+     "w": 4.5,
+     "h": 4.5,
+     "rot": 0,
+     "kind": "heart",
+     "fill": "#76614b",
+     "stroke": "#76614b",
+     "sw": 0.3,
+     "radius": 2
+    }
+   ]
+  },
+  {
+   "id": "dmwhhtd3",
+   "name": "Hanglabel",
+   "w": 51,
+   "h": 79,
+   "corner": "schuin",
+   "radius": 6,
+   "snip": 8.5,
+   "hole": false,
+   "holeD": 5,
+   "holeY": 7,
+   "duplex": true,
+   "bg": "#f8efe8",
+   "bgBack": "#f8efe8",
+   "safe": 3,
+   "variants": [
+    {
+     "id": "ve6biu33",
+     "name": "QR Website"
+    },
+    {
+     "id": "vv6jfxc3",
+     "name": "QR Marktplaats"
+    },
+    {
+     "id": "vse33aiy",
+     "name": "Favoriet"
+    }
+   ],
+   "front": [
+    {
+     "id": "ebeol0ux",
+     "type": "image",
+     "x": 5.5,
+     "y": 13,
+     "w": 40,
+     "h": 40,
+     "rot": 0,
+     "asset": "logo",
+     "crop": "geheel",
+     "mask": "none",
+     "fit": "contain",
+     "opacity": 1
+    },
+    {
+     "id": "ev90natl",
+     "type": "text",
+     "x": 3,
+     "y": 55,
+     "w": 45,
+     "h": 15,
+     "rot": 0,
+     "content": "Enjoy!",
+     "font": "Rage Italic",
+     "size": 26,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0,
+     "bold": false,
+     "italic": false,
+     "para": 3
+    }
+   ],
+   "back": [
+    {
+     "id": "e0el5fur",
+     "type": "text",
+     "x": 3,
+     "y": 7,
+     "w": 45,
+     "h": 9,
+     "rot": 0,
+     "content": "Benieuwd naar meer?",
+     "font": "Rage Italic",
+     "size": 15,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0,
+     "bold": false,
+     "italic": false,
+     "para": 3,
+     "vary": true,
+     "values": {
+      "ve6biu33": {
+       "content": "Benieuwd naar meer?"
+      },
+      "vv6jfxc3": {
+       "content": "Benieuwd naar meer?"
+      },
+      "vse33aiy": {
+       "content": "Welke is jouw favoriet?"
+      }
+     }
+    },
+    {
+     "id": "ezrwqdfl",
+     "type": "qr",
+     "x": 8.5,
+     "y": 17,
+     "w": 34,
+     "h": 34,
+     "rot": 0,
+     "source": "website",
+     "productId": "",
+     "url": "",
+     "style": "klassiek",
+     "dot": "#76614b",
+     "eye": "#76614b",
+     "pupil": "#76614b",
+     "logo": true,
+     "logoSize": 24,
+     "quiet": 1,
+     "vary": true,
+     "values": {
+      "ve6biu33": {
+       "source": "website"
+      },
+      "vv6jfxc3": {
+       "source": "url",
+       "url": "https://www.marktplaats.nl/"
+      },
+      "vse33aiy": {
+       "source": "website"
+      }
+     }
+    },
+    {
+     "id": "eec2523j",
+     "type": "text",
+     "x": 3,
+     "y": 53,
+     "w": 45,
+     "h": 6,
+     "rot": 0,
+     "content": "@sasaa.shapes",
+     "font": "Quicksand",
+     "size": 7,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0.05,
+     "bold": false,
+     "italic": false,
+     "para": 3
+    },
+    {
+     "id": "eekjipe1",
+     "type": "shape",
+     "x": 15.5,
+     "y": 62,
+     "w": 20,
+     "h": 2,
+     "rot": 0,
+     "kind": "ornament",
+     "fill": "#76614b",
+     "stroke": "#76614b",
+     "sw": 0.25,
+     "radius": 2
+    },
+    {
+     "id": "elqyxr9j",
+     "type": "shape",
+     "x": 23.5,
+     "y": 67,
+     "w": 4,
+     "h": 4,
+     "rot": 0,
+     "kind": "heart",
+     "fill": "#76614b",
+     "stroke": "#76614b",
+     "sw": 0.3,
+     "radius": 2
+    }
+   ]
+  },
+  {
+   "id": "deqx0wmh",
+   "name": "Zorglabel",
+   "w": 87.5,
+   "h": 132,
+   "corner": "recht",
+   "radius": 6,
+   "snip": 8.5,
+   "hole": false,
+   "holeD": 5,
+   "holeY": 7,
+   "duplex": false,
+   "bg": "#f8efe8",
+   "bgBack": "#f8efe8",
+   "safe": 3,
+   "variants": [
+    {
+     "id": "viwxpy6f",
+     "name": "Dommetje"
+    },
+    {
+     "id": "v27f7cxi",
+     "name": "Klavertje"
+    },
+    {
+     "id": "vmwmczp3",
+     "name": "Voetjes"
+    },
+    {
+     "id": "vzoqt7d0",
+     "name": "Overige items"
+    }
+   ],
+   "front": [
+    {
+     "id": "eylcm0k7",
+     "type": "image",
+     "x": 23.75,
+     "y": 5,
+     "w": 40,
+     "h": 16,
+     "rot": 0,
+     "asset": "logo",
+     "crop": "motief",
+     "mask": "none",
+     "fit": "contain",
+     "opacity": 1
+    },
+    {
+     "id": "ets61eoy",
+     "type": "text",
+     "x": 4,
+     "y": 21,
+     "w": 79.5,
+     "h": 8,
+     "rot": 0,
+     "content": "Je eigen Dommetje!",
+     "font": "Baguet Script",
+     "size": 16,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0,
+     "bold": true,
+     "italic": false,
+     "para": 3,
+     "vary": true,
+     "values": {
+      "viwxpy6f": {
+       "content": "Je eigen Dommetje!"
+      },
+      "v27f7cxi": {
+       "content": "Bedankt voor je bestelling!"
+      },
+      "vmwmczp3": {
+       "content": "Bedankt voor je bestelling!"
+      },
+      "vzoqt7d0": {
+       "content": "Bedankt voor je bestelling!"
+      }
+     }
+    },
+    {
+     "id": "e4g9dv3k",
+     "type": "text",
+     "x": 4,
+     "y": 29,
+     "w": 79.5,
+     "h": 6.5,
+     "rot": 0,
+     "content": "En wa dâchie wat?!",
+     "font": "Baguet Script",
+     "size": 11,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0,
+     "bold": false,
+     "italic": true,
+     "para": 3,
+     "vary": true,
+     "values": {
+      "viwxpy6f": {
+       "content": "En wa dâchie wat?!"
+      },
+      "v27f7cxi": {
+       "content": "Hier is jouw geluksmomentje"
+      },
+      "vmwmczp3": {
+       "content": "Wat leuk dat ik deze voetjes voor jullie mocht maken"
+      },
+      "vzoqt7d0": {
+       "content": "Wat leuk dat ik deze creatie voor jullie mocht maken"
+      }
+     }
+    },
+    {
+     "id": "edd44oob",
+     "type": "text",
+     "x": 6,
+     "y": 37,
+     "w": 75.5,
+     "h": 71,
+     "rot": 0,
+     "content": "Dit Dommetje is met zorg en veel liefde met de hand gemaakt en bijna klaar om van te genieten op een ‘plekkie’ bij jouw thuis.\n\n**Zo gebruik je jouw Dommetje:**\n- Plaats een platte hand tussen jouw Dommetje en de cirkel aan de achterzijde en buig met je andere hand het Dommetje naar voren, zodat hij rechtop kan staan.\n- Zet hem niet in de volle zon, dit kan het draad op den duur doen verkleuren.\n- Handle with care, zodat de vorm mooi blijft.\n- En tot slot! Zet hem goed in het zicht, zodat je er optimaal van kan genieten.",
+     "font": "Baguet Script",
+     "size": 11,
+     "color": "#76614b",
+     "align": "left",
+     "valign": "top",
+     "lh": 1.12,
+     "ls": 0,
+     "bold": false,
+     "italic": false,
+     "para": 3,
+     "vary": true,
+     "values": {
+      "viwxpy6f": {
+       "content": "Dit Dommetje is met zorg en veel liefde met de hand gemaakt en bijna klaar om van te genieten op een ‘plekkie’ bij jouw thuis.\n\n**Zo gebruik je jouw Dommetje:**\n- Plaats een platte hand tussen jouw Dommetje en de cirkel aan de achterzijde en buig met je andere hand het Dommetje naar voren, zodat hij rechtop kan staan.\n- Zet hem niet in de volle zon, dit kan het draad op den duur doen verkleuren.\n- Handle with care, zodat de vorm mooi blijft.\n- En tot slot! Zet hem goed in het zicht, zodat je er optimaal van kan genieten."
+      },
+      "v27f7cxi": {
+       "content": "Dit geluksklavertje is met zorg en veel liefde met de hand gemaakt en is bijna klaar om jou of iemand anders een extra steuntje in de rug te geven.\n\n**Zo geef je jouw klavertje een mooi plekje:**\n- Plaats een platte hand tussen het klavertje en de cirkel aan de achterzijde en buig met je andere hand het klavertje naar voren, zodat hij rechtop kan staan.\n- Zet hem niet in de volle zon, dit kan het draad op den duur doen verkleuren.\n- Handle with care, zodat de vorm mooi blijft.\n- En tot slot! Geef hem een mooi plekje, zodat je er optimaal van kan genieten."
+      },
+      "vmwmczp3": {
+       "content": "Deze voetjes zijn met zorg en veel liefde met de hand gemaakt en bijna klaar om van te genieten of cadeau te geven.\n\n**Zo zorg je het beste voor deze kleine voetjes:**\n- Plaats een platte hand tussen de voetjes en de cirkel aan de achterzijde en buig met je andere hand de voetjes naar voren, zodat ze rechtop kunnen staan.\n- Zet ze niet in de volle zon, dit kan het draad op den duur doen verkleuren.\n- Handle with care, zodat de vorm mooi blijft.\n- En tot slot! Zet ze goed in het zicht, zodat je er optimaal van kan genieten."
+      },
+      "vzoqt7d0": {
+       "content": "Deze cutie is met zorg en veel liefde met de hand gemaakt en is bijna klaar om zelf van te genieten of cadeau te geven.\n\n**Zo geef je jouw creatie een mooi plekje:**\n- Hang hem aan een haakje, plaats hem op een plankje of gebruik de bijgeleverde nano tape plakrondjes om hem een leuk plekje te geven.\n- Zet hem niet in de volle zon, dit kan het draad op den duur doen verkleuren.\n- Handle with care, zodat de vorm mooi blijft.\n- En tot slot! Geef hem een mooi plekje, zodat je er optimaal van kan genieten."
+      }
+     }
+    },
+    {
+     "id": "egsni8vz",
+     "type": "text",
+     "x": 6,
+     "y": 110,
+     "w": 54,
+     "h": 7,
+     "rot": 0,
+     "content": "Geniet van jouw Dommetje!",
+     "font": "Baguet Script",
+     "size": 11,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0,
+     "bold": true,
+     "italic": false,
+     "para": 3,
+     "vary": true,
+     "values": {
+      "viwxpy6f": {
+       "content": "Geniet van jouw Dommetje!"
+      },
+      "v27f7cxi": {
+       "content": "Good luck!"
+      },
+      "vmwmczp3": {
+       "content": "Geniet van jouw voetjes!"
+      },
+      "vzoqt7d0": {
+       "content": "Enjoy!"
+      }
+     }
+    },
+    {
+     "id": "e7okjf04",
+     "type": "image",
+     "x": 18,
+     "y": 118.5,
+     "w": 30,
+     "h": 9,
+     "rot": 0,
+     "asset": "logo",
+     "crop": "woordmerk",
+     "mask": "none",
+     "fit": "contain",
+     "opacity": 1
+    },
+    {
+     "id": "erupy9wi",
+     "type": "qr",
+     "x": 65.5,
+     "y": 110,
+     "w": 16,
+     "h": 16,
+     "rot": 0,
+     "source": "website",
+     "productId": "",
+     "url": "",
+     "style": "klassiek",
+     "dot": "#76614b",
+     "eye": "#76614b",
+     "pupil": "#76614b",
+     "logo": false,
+     "logoSize": 24,
+     "quiet": 0.5
+    }
+   ],
+   "back": []
+  },
+  {
+   "id": "drzuoiym",
+   "name": "Thank you-kaart",
+   "w": 104,
+   "h": 161,
+   "corner": "rond",
+   "radius": 6,
+   "snip": 8.5,
+   "hole": false,
+   "holeD": 5,
+   "holeY": 7,
+   "duplex": false,
+   "bg": "#f8efe8",
+   "bgBack": "#f8efe8",
+   "safe": 3,
+   "variants": [
+    {
+     "id": "vz0b4ms8",
+     "name": "Standaard"
+    }
+   ],
+   "front": [
+    {
+     "id": "efq4htdp",
+     "type": "image",
+     "x": 17,
+     "y": 26,
+     "w": 70,
+     "h": 70,
+     "rot": 0,
+     "asset": "logo",
+     "crop": "geheel",
+     "mask": "none",
+     "fit": "contain",
+     "opacity": 1
+    },
+    {
+     "id": "eovxl4yr",
+     "type": "text",
+     "x": 4,
+     "y": 104,
+     "w": 96,
+     "h": 30,
+     "rot": 0,
+     "content": "Thank you",
+     "font": "Rage Italic",
+     "size": 48,
+     "color": "#76614b",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "ls": 0,
+     "bold": false,
+     "italic": false,
+     "para": 3
+    }
+   ],
+   "back": []
+  }
+ ],
+ "assets": [],
+ "sheet": {
+  "rows": [],
+  "margin": 5,
+  "bleed": 2,
+  "marks": true,
+  "lines": true
+ },
+ "printers": [
+  {
+   "id": "ps357czl",
+   "name": "HP Smart Tank 5100",
+   "flip": "long",
+   "paper": "Wit karton 220 g",
+   "points": [],
+   "fit": null
+  }
+ ],
+ "printer": "ps357czl",
+ "savedAt": 1795758379154
+}
