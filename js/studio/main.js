@@ -123,6 +123,31 @@ const Studio = (() => {
   }
 
   // ---------- events ----------
+  // ---------- light / dark: automatic (follows Windows), light or dark, remembered in this browser ----------
+  const THEMES = [
+    { id: 'auto', label: 'Automatisch', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>' },
+    { id: 'light', label: 'Licht', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' },
+    { id: 'dark', label: 'Donker', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>' },
+  ];
+  function themeNow() { try { const t = localStorage.getItem('qra.studio.theme'); return THEMES.some((x) => x.id === t) ? t : 'auto'; } catch { return 'auto'; } }
+  function applyTheme(id) {
+    if (id === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = id;
+    try { if (id === 'auto') localStorage.removeItem('qra.studio.theme'); else localStorage.setItem('qra.studio.theme', id); } catch { /* private window */ }
+    const t = THEMES.find((x) => x.id === id), btn = $('btnTheme');
+    btn.innerHTML = `${t.icon}<span>${t.label}</span>`;
+    btn.title = 'Kleur van de studio: automatisch volgt Windows. Klik om te wisselen.';
+    emit('tab'); // canvases use the stage colour, so draw them again
+  }
+  function initTheme() {
+    applyTheme(themeNow());
+    $('btnTheme').addEventListener('click', () => {
+      const i = THEMES.findIndex((x) => x.id === themeNow());
+      applyTheme(THEMES[(i + 1) % THEMES.length].id);
+    });
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', () => { if (themeNow() === 'auto') emit('tab'); });
+  }
+
   function on(kind, fn) { (S.listeners[kind] = S.listeners[kind] || []).push(fn); }
   function emit(kind) { (S.listeners[kind] || []).concat(S.listeners['*'] || []).forEach((fn) => fn(kind)); }
 
@@ -195,6 +220,7 @@ const Studio = (() => {
   }
 
   async function boot() {
+    initTheme();
     await Fonts.init();
     const logoJpeg = await loadImage(window.QRA_DEFAULT_LOGO);
     const k = knockout(logoJpeg);

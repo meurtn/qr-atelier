@@ -16,6 +16,7 @@ Two tools on one GitHub Pages site, plain HTML/CSS/JS without a build step:
 
 - UI texts in Dutch, first person singular ("ik", "mijn"), no em dashes anywhere.
 - After every change raise `VERSION` in `sw.js` and add new files to its `SHELL` list.
+- Studio colours only via the tokens in `css/studio.css`; the dark values are set twice there (system setting and `data-theme="dark"`, chosen with the button in the header). Card and sheet canvases keep their real print colours.
 
 ## Tests
 
