@@ -594,8 +594,14 @@ const Editor = (() => {
     });
     $('btnLocalFonts').addEventListener('click', async () => {
       try {
-        const got = await Fonts.fromComputer();
-        Studio.toast(got.length ? `Geladen: ${got.join(', ')}` : 'Niet gevonden op deze pc. Kies het bestand zelf.');
+        const r = await Fonts.fromComputer();
+        const parts = [];
+        if (r.added.length) parts.push(`Geladen: ${r.added.join(', ')}.`);
+        if (r.missing.length) parts.push(`Niet gevonden: ${r.missing.join(', ')}.`);
+        if (r.missing.length && r.similar.length) parts.push(`Wel op deze pc: ${r.similar.join(', ')}.`);
+        if (r.missing.length && !r.similar.length) parts.push(`De browser ziet ${r.total} lettertypes, geen daarvan lijkt erop. Kies het bestand zelf.`);
+        if (r.problems.length) parts.push(`Probleem: ${r.problems.join('; ')}`);
+        Studio.toast(parts.join(' '), r.missing.length ? 12000 : 4000);
       } catch (e) { Studio.toast('Ophalen lukte niet: ' + e.message, 4000); }
     });
     $('fontFile').addEventListener('change', async (e) => {

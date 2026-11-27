@@ -59,7 +59,12 @@ const Fonts = (() => {
   }
 
   /** the Word font this font file or local font is, by any of its names */
-  const wantedFor = (names) => WANTED.find((w) => [w.name, ...(w.aliases || [])].some((a) => names.includes(a.toLowerCase())));
+  // compared without spaces, hyphens or case, so "Rage", "Rage Italic", "Rage-Italic" and "RageItalic" all match
+  const norm = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const wantedFor = (names) => {
+    const n = names.map(norm).filter(Boolean);
+    return WANTED.find((w) => [w.name, ...(w.aliases || [])].some((a) => n.includes(norm(a))));
+  };
 
   async function register(rec) {
     const face = new FontFace(rec.family, rec.data, { style: rec.style, weight: String(rec.weight) });
@@ -97,12 +102,17 @@ const Fonts = (() => {
   const canQueryLocal = () => 'queryLocalFonts' in window;
   async function fromComputer() {
     const fonts = await window.queryLocalFonts();
-    const hits = fonts.filter((f) => wantedFor([f.family, f.fullName, `${f.family} ${f.style}`].filter(Boolean).map((x) => x.toLowerCase())));
-    const added = [];
+    const namesOf = (f) => [f.family, f.fullName, f.postscriptName, `${f.family} ${f.style}`];
+    const hits = fonts.filter((f) => wantedFor(namesOf(f)));
+    const added = [], problems = [];
     for (const f of hits) {
-      try { added.push(await addData(await (await f.blob()).arrayBuffer(), f.postscriptName)); } catch { /* skip */ }
+      try { added.push(await addData(await (await f.blob()).arrayBuffer(), f.postscriptName)); } catch (e) { problems.push(`${f.fullName}: ${e.message}`); }
     }
-    return [...new Set(added)];
+    // for the message: what this pc offers that looks like a missing Word font
+    const missing = WANTED.filter((w) => !families().includes(w.name));
+    const similar = fonts.filter((f) => missing.some((w) => norm(namesOf(f).join(' ')).includes(norm(w.name).slice(0, 4))))
+      .map((f) => f.fullName).filter((v, i, a) => a.indexOf(v) === i).slice(0, 8);
+    return { added: [...new Set(added)], missing: missing.map((w) => w.name), similar, problems, total: fonts.length };
   }
 
   async function remove(key) {

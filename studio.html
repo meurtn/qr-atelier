@@ -9,6 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/studio.css">
+<script>try { const t = localStorage.getItem('qra.studio.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
 <header class="bar">
@@ -20,6 +21,7 @@
     <button type="button" data-tab="printer">Printer en uitlijning</button>
   </nav>
   <span class="grow"></span>
+  <button type="button" id="btnTheme" class="btn sm theme"></button>
   <span id="saveState" class="muted"></span>
   <button type="button" id="btnFolder" class="btn sm" hidden>Map koppelen</button>
 </header>

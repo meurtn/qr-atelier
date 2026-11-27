@@ -139,7 +139,17 @@ const Studio = (() => {
     emit('tab'); // canvases use the stage colour, so draw them again
   }
   function initTheme() {
-    applyTheme(themeNow());
+    // the button may be missing while the browser still holds an older studio.html: make it here then
+    if (!$('btnTheme')) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'btnTheme'; b.className = 'btn sm theme';
+      const bar = document.querySelector('.bar'), at = $('saveState');
+      if (bar) bar.insertBefore(b, at && at.parentNode === bar ? at : null);
+      else return;
+    }
+    const saved = themeNow();
+    if (saved !== 'auto') document.documentElement.dataset.theme = saved;
+    applyTheme(saved);
     $('btnTheme').addEventListener('click', () => {
       const i = THEMES.findIndex((x) => x.id === themeNow());
       applyTheme(THEMES[(i + 1) % THEMES.length].id);

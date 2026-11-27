@@ -1,5 +1,5 @@
 /* QR-atelier service worker: works offline after the first visit. Raise VERSION after each update. */
-const VERSION = 'qra-v7';
+const VERSION = 'qra-v9';
 const SHELL = [
   './', './index.html', './studio.html', './manifest.webmanifest',
   './css/app.css', './css/fonts.css', './css/studio.css',
