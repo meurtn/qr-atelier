@@ -11,8 +11,9 @@ const Fonts = (() => {
   ];
   // the fonts from your Word examples; until loaded, the studio shows a look-alike
   const WANTED = [
-    { name: 'Rage Italic', fallback: 'Yesteryear', where: 'C:\\Windows\\Fonts\\RAGE.TTF' },
-    { name: 'Lucida Handwriting', fallback: 'Caveat', where: 'C:\\Windows\\Fonts\\LHANDW.TTF' },
+    // Windows Settings calls Rage Italic just "Rage"; Word uses "Rage Italic"
+    { name: 'Rage Italic', aliases: ['Rage'], fallback: 'Yesteryear', where: 'Ophalen van deze pc (in Windows heet hij "Rage")' },
+    { name: 'Lucida Handwriting', aliases: ['Lucida Handwriting Italic'], fallback: 'Caveat', where: 'C:\\Windows\\Fonts\\LHANDW.TTF' },
     { name: 'Baguet Script', fallback: 'Dancing Script', where: 'Office-lettertype: %LOCALAPPDATA%\\Microsoft\\FontCache\\4\\CloudFonts\\Baguet Script' },
   ];
   let user = []; // { key, family, style, weight, file }
@@ -51,8 +52,14 @@ const Fonts = (() => {
       if (!found[id] || found[id].score < score) found[id] = { s, score };
     }
     const fam = (found[16] || found[1] || {}).s, sub = ((found[17] || found[2] || {}).s || 'Regular');
-    return fam ? { family: fam.trim(), sub: sub.trim() } : null;
+    const g = (id) => (found[id] ? found[id].s.trim() : '');
+    // every name the font is known by (Word uses id 1, Windows Settings and Chrome often id 16)
+    const all = [g(1), g(4), g(16), `${g(1)} ${g(2)}`, `${g(16)} ${g(17)}`].map((x) => x.trim().toLowerCase()).filter(Boolean);
+    return fam ? { family: fam.trim(), sub: sub.trim(), all } : null;
   }
+
+  /** the Word font this font file or local font is, by any of its names */
+  const wantedFor = (names) => WANTED.find((w) => [w.name, ...(w.aliases || [])].some((a) => names.includes(a.toLowerCase())));
 
   async function register(rec) {
     const face = new FontFace(rec.family, rec.data, { style: rec.style, weight: String(rec.weight) });
@@ -64,9 +71,11 @@ const Fonts = (() => {
     const names = readNames(data);
     if (!names) throw new Error(`${filename} is geen leesbaar lettertypebestand (gebruik .ttf of .otf)`);
     const sub = names.sub.toLowerCase();
+    const w = wantedFor(names.all);
+    const family = w ? w.name : names.family;
     const rec = {
-      key: `${names.family}|${names.sub}`, family: names.family, sub: names.sub, data, file: filename,
-      style: /italic|oblique/.test(sub) && !/^(rage|lucida handwriting)/i.test(names.family) ? 'italic' : 'normal',
+      key: `${family}|${names.sub}`, family, sub: names.sub, data, file: filename,
+      style: /italic|oblique/.test(sub) && !w ? 'italic' : 'normal',
       weight: /bold|black|heavy/.test(sub) ? 700 : 400,
     };
     await register(rec);
@@ -88,8 +97,7 @@ const Fonts = (() => {
   const canQueryLocal = () => 'queryLocalFonts' in window;
   async function fromComputer() {
     const fonts = await window.queryLocalFonts();
-    const wanted = WANTED.map((w) => w.name.toLowerCase());
-    const hits = fonts.filter((f) => wanted.includes(f.family.toLowerCase()));
+    const hits = fonts.filter((f) => wantedFor([f.family, f.fullName, `${f.family} ${f.style}`].filter(Boolean).map((x) => x.toLowerCase())));
     const added = [];
     for (const f of hits) {
       try { added.push(await addData(await (await f.blob()).arrayBuffer(), f.postscriptName)); } catch { /* skip */ }
